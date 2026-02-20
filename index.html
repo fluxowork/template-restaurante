@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍽️ NOME DO RESTAURANTE</title>
+  <meta name="description" content="Descrição do restaurante aqui." />
+
+  <!-- Favicon -->
+  <!-- 🛠 EDITE: troque as URLs abaixo pela URL do seu logo (ex: https://i.ibb.co/xxx/logo.png) -->
+  <link rel="icon" type="image/png" href="https://placehold.co/200x80?text=LOGO" />
+  <link rel="apple-touch-icon" href="https://placehold.co/200x80?text=LOGO" />
+  <meta property="og:image" content="https://placehold.co/200x80?text=LOGO" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIÁVEIS — 🛠 EDITE AS CORES AQUI
+    ============================================================ */
+    :root {
+      --primary:   #C9A96E;   /* 🛠 Cor dourada principal */
+      --primary-d: #a6854d;   /* tom escuro do dourado */
+      --dark:      #0E0E0E;   /* fundo escuro */
+      --dark-2:    #161616;   /* cards */
+      --dark-3:    #1E1E1E;   /* hover */
+      --light:     #F5F0E8;   /* texto claro */
+      --muted:     rgba(245,240,232,.55);
+      --font-title: 'Cormorant Garamond', Georgia, serif;
+      --font-body:  'Jost', sans-serif;
+      --radius:    12px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Botões ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--primary); color: #0E0E0E;
+      font-family: var(--font-body); font-weight: 600; font-size: .9rem;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: .75rem 1.75rem; border-radius: 50px;
+      border: none; cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--primary-d); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: var(--light);
+      font-family: var(--font-body); font-weight: 500; font-size: .9rem;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: .75rem 1.75rem; border-radius: 50px;
+      border: 1px solid rgba(245,240,232,.25); cursor: pointer;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── Section labels ── */
+    .section-label {
+      display: inline-block;
+      font-size: .75rem; font-weight: 600; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--primary);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 600; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem; max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── Divider ornamental ── */
+    .ornament {
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--primary); font-size: 1rem; margin: 1.5rem 0;
+    }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(14,14,14,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,169,110,.12);
+      transition: background var(--transition);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem;
+      padding: 1rem 1.5rem;
+    }
+    .nav-logo-wrap {
+      display: flex; align-items: center; gap: .75rem;
+      text-decoration: none;
+    }
+    .nav-logo-img { height: 40px; width: auto; object-fit: contain; }
+    /* 🛠 EDITE: nome e sobrenome do restaurante */
+    .brand-name {
+      font-family: var(--font-title);
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--light); letter-spacing: .02em;
+    }
+    .brand-name span { color: var(--primary); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); font-size: .88rem; font-weight: 500;
+      letter-spacing: .04em; text-transform: uppercase;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-right { display: flex; align-items: center; gap: .6rem; }
+
+    /* Carrinho navbar */
+    .cart-nav-btn {
+      position: relative;
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.2);
+      color: var(--light); border-radius: 50px;
+      padding: .55rem 1.1rem;
+      display: flex; align-items: center; gap: .4rem;
+      cursor: pointer; font-family: var(--font-body);
+      font-size: .85rem; transition: border-color var(--transition);
+    }
+    .cart-nav-btn:hover { border-color: var(--primary); }
+    .cart-badge {
+      position: absolute; top: -6px; right: -6px;
+      background: var(--primary); color: #0E0E0E;
+      font-size: .65rem; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .2s;
+    }
+    .cart-badge.visible { opacity: 1; }
+
+    /* ── Mobile nav ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .brand-name { font-size: 1.2rem; }
+      .nav-logo-img { height: 32px; }
+      .cart-nav-btn .cart-label { display: none; }
+      .cart-nav-btn { padding: .55rem .8rem; }
+      #navWaBtn { padding: .55rem .9rem; font-size: .78rem; }
+      #navWaBtn svg { width: 15px; height: 15px; }
+    }
+    @media (max-width: 380px) {
+      .brand-name { display: none; }
+      #navWaBtn .wa-label { display: none; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 8rem 0 5rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 65% at 65% 45%, rgba(201,169,110,.13) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 55% at 15% 75%, rgba(201,169,110,.05) 0%, transparent 60%),
+        var(--dark);
+    }
+    /* grade sutil */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,169,110,.1);
+      border: 1px solid rgba(201,169,110,.3);
+      color: var(--primary); font-size: .75rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--primary); animation: pulse 2s infinite;
+    }
+    /* 🛠 EDITE: título principal do hero */
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      line-height: .95; margin-bottom: 1.5rem; font-weight: 700;
+    }
+    .hero-title .highlight { color: var(--primary); display: block; }
+    .hero-title .outline {
+      -webkit-text-stroke: 1.5px rgba(245,240,232,.25);
+      color: transparent; display: block;
+    }
+    .hero-desc {
+      color: var(--muted); font-size: 1rem; line-height: 1.75;
+      max-width: 420px; margin-bottom: 2rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    /* painel direito do hero */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 1rem; align-items: flex-end;
+    }
+    .hero-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.15);
+      border-radius: var(--radius);
+      padding: 1.5rem; width: 100%; max-width: 320px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-card:nth-child(2) { animation-delay: .15s; }
+    .hero-card:nth-child(3) { animation-delay: .3s; }
+    .hero-stat { font-size: 2rem; font-family: var(--font-title); color: var(--primary); font-weight: 700; }
+    .hero-stat-label { color: var(--muted); font-size: .85rem; margin-top: .2rem; }
+
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero { padding: 7rem 0 4rem; }
+    }
+
+    /* ============================================================
+       MARQUEE
+    ============================================================ */
+    .marquee-wrap {
+      overflow: hidden; padding: 1rem 0;
+      border-top: 1px solid rgba(201,169,110,.12);
+      border-bottom: 1px solid rgba(201,169,110,.12);
+      background: rgba(201,169,110,.04);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: .75rem;
+      white-space: nowrap; color: var(--muted);
+      font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .marquee-item span { color: var(--primary); font-size: 1.1rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ============================================================
+       DIFERENCIAIS
+    ============================================================ */
+    .diferenciais { padding: 6rem 0; }
+    .diferenciais-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    /* 🛠 EDITE: cards de diferenciais — procure por "diferencial-card" */
+    .diferencial-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.1);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .diferencial-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+    .diferencial-card.featured { border-color: rgba(201,169,110,.35); }
+    .diferencial-icon { font-size: 2.2rem; margin-bottom: 1.25rem; }
+    .diferencial-card h3 {
+      font-family: var(--font-title); font-size: 1.35rem; font-weight: 600;
+      margin-bottom: .6rem; color: var(--light);
+    }
+    .diferencial-card p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+
+    @media (max-width: 768px) {
+      .diferenciais-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       CARDÁPIO
+    ============================================================ */
+    .cardapio { padding: 6rem 0; background: rgba(201,169,110,.02); }
+    .cardapio-tabs {
+      display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      background: var(--dark-2); color: var(--muted);
+      border: 1px solid rgba(201,169,110,.12);
+      padding: .5rem 1.25rem; border-radius: 50px;
+      font-family: var(--font-body); font-size: .85rem;
+      font-weight: 500; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary); color: #0E0E0E;
+      border-color: var(--primary);
+    }
+    .cardapio-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+    }
+    /* 🛠 EDITE: cards do cardápio — procure por "menu-card" */
+    .menu-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.1);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem;
+      transition: border-color var(--transition);
+    }
+    .menu-card:hover { border-color: rgba(201,169,110,.35); }
+    .menu-card-info { flex: 1; }
+    .menu-card-emoji { font-size: 2rem; margin-bottom: .75rem; display: block; }
+    .menu-card-name {
+      font-family: var(--font-title); font-size: 1.2rem; font-weight: 600;
+      margin-bottom: .35rem;
+    }
+    .menu-card-desc { color: var(--muted); font-size: .85rem; line-height: 1.55; margin-bottom: 1rem; }
+    .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .menu-card-price { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
+    .qty-control { display: flex; align-items: center; gap: .5rem; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--dark-3); border: 1px solid rgba(201,169,110,.2);
+      color: var(--light); font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .qty-btn:hover { background: var(--primary); color: #0E0E0E; border-color: var(--primary); }
+    .qty-display { min-width: 20px; text-align: center; font-weight: 600; font-size: .9rem; }
+
+    @media (max-width: 768px) {
+      .cardapio-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       COMBOS
+    ============================================================ */
+    .combos { padding: 6rem 0; }
+    .combos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+    /* 🛠 EDITE: cards de combos — procure por "combo-card" */
+    .combo-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.12);
+      border-radius: var(--radius); padding: 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .combo-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--primary); opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .combo-card:hover { border-color: rgba(201,169,110,.4); transform: translateY(-4px); }
+    .combo-card:hover::before { opacity: 1; }
+    .combo-badge {
+      display: inline-block; background: rgba(201,169,110,.12);
+      color: var(--primary); font-size: .7rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .2rem .7rem; border-radius: 50px;
+      align-self: flex-start;
+    }
+    .combo-emoji { font-size: 2.5rem; }
+    .combo-name { font-family: var(--font-title); font-size: 1.4rem; font-weight: 600; }
+    .combo-desc { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .combo-price { color: var(--primary); font-size: 1.5rem; font-weight: 700; font-family: var(--font-title); }
+    .combo-card .btn-primary { align-self: flex-start; font-size: .8rem; padding: .55rem 1.2rem; }
+
+    @media (max-width: 768px) { .combos-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       DEPOIMENTOS
+    ============================================================ */
+    .depoimentos { padding: 6rem 0; background: rgba(201,169,110,.02); }
+    .depo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+    /* 🛠 EDITE: depoimentos — procure por "depo-card" */
+    .depo-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.1);
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .depo-stars { color: var(--primary); font-size: 1rem; margin-bottom: 1rem; }
+    .depo-text { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .depo-author { display: flex; align-items: center; gap: .75rem; }
+    .depo-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-d));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; color: #0E0E0E; flex-shrink: 0;
+    }
+    .depo-name { font-weight: 600; font-size: .9rem; }
+    .depo-date { color: var(--muted); font-size: .78rem; }
+
+    @media (max-width: 768px) { .depo-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       LOCALIZAÇÃO
+    ============================================================ */
+    .localizacao { padding: 6rem 0; }
+    .localizacao-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .info-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(201,169,110,.1); border: 1px solid rgba(201,169,110,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); margin-bottom: .2rem; }
+    /* 🛠 EDITE: informações de contato — procure por "info-value" */
+    .info-value { color: var(--light); font-size: .95rem; }
+    .map-placeholder {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,169,110,.12);
+      border-radius: var(--radius); height: 320px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem; color: var(--muted); font-size: .9rem;
+    }
+    .map-placeholder span { font-size: 2.5rem; }
+
+    @media (max-width: 768px) {
+      .localizacao-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(201,169,110,.1);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(201,169,110,.08);
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand { font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; margin-bottom: .75rem; }
+    .footer-brand span { color: var(--primary); }
+    .footer-desc { color: var(--muted); font-size: .88rem; line-height: 1.65; max-width: 260px; }
+    .footer-col h4 {
+      font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .5rem; }
+    .footer-col ul li a { color: var(--muted); font-size: .88rem; transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--primary); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .8rem; }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+    }
+
+    /* ============================================================
+       CARRINHO DRAWER
+    ============================================================ */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.6);
+      backdrop-filter: blur(4px); z-index: 200;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 100%; max-width: 420px; z-index: 201;
+      background: var(--dark-2);
+      border-left: 1px solid rgba(201,169,110,.15);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(201,169,110,.1);
+    }
+    .cart-header h2 { font-family: var(--font-title); font-size: 1.4rem; }
+    .cart-close {
+      background: var(--dark-3); border: none; color: var(--light);
+      width: 36px; height: 36px; border-radius: 50%;
+      font-size: 1.2rem; cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .cart-close:hover { background: var(--primary); color: #0E0E0E; }
+    .cart-body { flex: 1; overflow-y: auto; padding: 1.25rem 1.5rem; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; gap: 1rem;
+      color: var(--muted); text-align: center; padding: 2rem;
+    }
+    .cart-empty-icon { font-size: 3rem; opacity: .4; }
+    .cart-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(201,169,110,.08);
+    }
+    .cart-item-emoji { font-size: 1.8rem; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-price { color: var(--primary); font-size: .85rem; margin-top: .15rem; }
+    .cart-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid rgba(201,169,110,.1);
+      display: flex; flex-direction: column; gap: .85rem;
+    }
+    .cart-obs textarea {
+      width: 100%; background: var(--dark-3);
+      border: 1px solid rgba(201,169,110,.15); border-radius: 8px;
+      color: var(--light); font-family: var(--font-body); font-size: .88rem;
+      padding: .75rem 1rem; resize: none; outline: none;
+      transition: border-color var(--transition);
+    }
+    .cart-obs textarea:focus { border-color: var(--primary); }
+    .cart-summary { display: flex; flex-direction: column; gap: .4rem; }
+    .cart-row { display: flex; justify-content: space-between; color: var(--muted); font-size: .88rem; }
+    .cart-row.total { color: var(--light); font-weight: 700; font-size: 1rem; border-top: 1px solid rgba(201,169,110,.1); padding-top: .4rem; margin-top: .2rem; }
+    .cart-row.total span:last-child { color: var(--primary); }
+    .cart-wa-btn {
+      width: 100%; padding: 1rem; border-radius: 50px;
+      background: #25D366; color: #fff;
+      border: none; font-family: var(--font-body);
+      font-weight: 700; font-size: .95rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      transition: background var(--transition);
+    }
+    .cart-wa-btn:hover { background: #1fba58; }
+    .cart-clear-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: .8rem; cursor: pointer; text-decoration: underline;
+      font-family: var(--font-body); transition: color var(--transition);
+    }
+    .cart-clear-btn:hover { color: #e55; }
+
+    /* ============================================================
+       FAB CARRINHO
+    ============================================================ */
+    .cart-fab {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--primary); color: #0E0E0E;
+      border: none; border-radius: 50px;
+      padding: .85rem 1.75rem;
+      display: flex; align-items: center; gap: .6rem;
+      font-family: var(--font-body); font-weight: 700; font-size: .9rem;
+      cursor: pointer; z-index: 99; box-shadow: 0 8px 32px rgba(201,169,110,.3);
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+    .cart-fab.visible { transform: translateX(-50%) translateY(0); }
+    .cart-fab:hover { box-shadow: 0 12px 40px rgba(201,169,110,.4); }
+
+    /* ============================================================
+       WA FLUTUANTE
+    ============================================================ */
+    .wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 99;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+
+    /* ============================================================
+       TOAST
+    ============================================================ */
+    .toast {
+      position: fixed; bottom: 5rem; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark-3); border: 1px solid rgba(201,169,110,.25);
+      color: var(--light); padding: .6rem 1.2rem; border-radius: 50px;
+      font-size: .85rem; font-weight: 500; z-index: 300;
+      opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       ANIMAÇÕES
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(201,169,110,.4); }
+      50%      { box-shadow: 0 0 0 6px rgba(201,169,110,0); }
+    }
+    .fade-up { animation: fadeUp .7s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav>
+    <div class="nav-inner">
+      <!-- 🛠 EDITE: troque o href da imagem pelo seu logo -->
+      <a href="#" class="nav-logo-wrap" aria-label="Ir para o início">
+        <img src="https://placehold.co/200x80?text=LOGO"
+             alt="Logo do restaurante"
+             class="nav-logo-img"
+             onerror="this.style.display='none'" />
+        <!-- 🛠 EDITE: nome do restaurante -->
+        <div class="brand-name">NOME DO<span> RESTAURANTE</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#depoimentos">Avaliações</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="cart-nav-btn" onclick="openCart()" aria-label="Abrir carrinho">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-label">Carrinho</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <!-- 🛠 EDITE: número WhatsApp (formato: 5511999999999) -->
+        <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20fazer%20um%20pedido!" target="_blank" class="btn-primary" id="navWaBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.551 4.107 1.516 5.836L.057 23.204a.75.75 0 00.92.92l5.368-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+          </svg>
+          <span class="wa-label">Pedir Agora</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-left fade-up">
+          <!-- 🛠 EDITE: badge do hero -->
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Aberto agora · São Paulo, SP
+          </div>
+
+          <!-- 🛠 EDITE: título principal (3 linhas) -->
+          <h1 class="hero-title">
+            <span>A MELHOR</span>
+            <span class="highlight">EXPERIÊNCIA</span>
+            <span class="outline">GASTRONÔMICA.</span>
+          </h1>
+
+          <!-- 🛠 EDITE: subtítulo -->
+          <p class="hero-desc">
+            Ingredientes selecionados, receitas autorais e um ambiente acolhedor.
+            Monte seu pedido e receba em casa ou retire no local.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#cardapio" class="btn-primary">🍽️ Ver Cardápio</a>
+            <a href="#combos" class="btn-outline">Ver Combos</a>
+          </div>
+        </div>
+
+        <!-- 🛠 EDITE: estatísticas do lado direito -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-stat">+500</div>
+            <div class="hero-stat-label">Pratos servidos por semana</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-stat">4.9 ⭐</div>
+            <div class="hero-stat-label">Avaliação média dos clientes</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-stat">10 anos</div>
+            <div class="hero-stat-label">Servindo com qualidade</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE
+  ============================================================ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- 🛠 EDITE: textos do marquee (repita o bloco para mais itens) -->
+      <div class="marquee-item"><span>✦</span> Ingredientes Frescos</div>
+      <div class="marquee-item"><span>✦</span> Receitas Exclusivas</div>
+      <div class="marquee-item"><span>✦</span> Entrega Rápida</div>
+      <div class="marquee-item"><span>✦</span> Ambiente Acolhedor</div>
+      <div class="marquee-item"><span>✦</span> Chef Especializado</div>
+      <div class="marquee-item"><span>✦</span> Sabor Inigualável</div>
+      <!-- duplicata para loop contínuo -->
+      <div class="marquee-item"><span>✦</span> Ingredientes Frescos</div>
+      <div class="marquee-item"><span>✦</span> Receitas Exclusivas</div>
+      <div class="marquee-item"><span>✦</span> Entrega Rápida</div>
+      <div class="marquee-item"><span>✦</span> Ambiente Acolhedor</div>
+      <div class="marquee-item"><span>✦</span> Chef Especializado</div>
+      <div class="marquee-item"><span>✦</span> Sabor Inigualável</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DIFERENCIAIS
+  ============================================================ -->
+  <section class="diferenciais" id="diferenciais">
+    <div class="container">
+      <span class="section-label">Por que nos escolher</span>
+      <h2 class="section-title">Nossos<br/>Diferenciais</h2>
+      <div class="ornament">✦</div>
+
+      <div class="diferenciais-grid">
+        <!-- 🛠 EDITE: troque emoji, título e descrição de cada card -->
+        <div class="diferencial-card featured">
+          <div class="diferencial-icon">🌿</div>
+          <h3>Ingredientes Frescos</h3>
+          <p>Selecionamos os melhores ingredientes diariamente, direto de produtores locais e certificados.</p>
+        </div>
+        <div class="diferencial-card">
+          <div class="diferencial-icon">👨‍🍳</div>
+          <h3>Chef Especializado</h3>
+          <p>Nossa equipe é formada por chefs com passagem por restaurantes premiados no Brasil e exterior.</p>
+        </div>
+        <div class="diferencial-card">
+          <div class="diferencial-icon">🚀</div>
+          <h3>Entrega Expressa</h3>
+          <p>Seu pedido chega quente e no prazo. Cobertura em toda a região com rastreamento em tempo real.</p>
+        </div>
+        <!-- 🛠 Adicione ou remova cards conforme necessário -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CARDÁPIO
+  ============================================================ -->
+  <section class="cardapio" id="cardapio">
+    <div class="container">
+      <span class="section-label">O que temos</span>
+      <h2 class="section-title">Nosso Cardápio</h2>
+      <p class="section-sub">Escolha seus pratos favoritos e monte seu pedido diretamente pelo WhatsApp.</p>
+
+      <!-- 🛠 EDITE: nomes das categorias nos botões -->
+      <div class="cardapio-tabs">
+        <button class="tab-btn active" onclick="filterMenu('todos', this)">Todos</button>
+        <button class="tab-btn" onclick="filterMenu('entradas', this)">Entradas</button>
+        <button class="tab-btn" onclick="filterMenu('pratos', this)">Pratos Principais</button>
+        <button class="tab-btn" onclick="filterMenu('sobremesas', this)">Sobremesas</button>
+        <button class="tab-btn" onclick="filterMenu('bebidas', this)">Bebidas</button>
+      </div>
+
+      <div class="cardapio-grid" id="menuGrid">
+        <!-- 🛠 EDITE: cada menu-card é um item do cardápio
+             data-cat = categoria (entradas | pratos | sobremesas | bebidas)
+             Duplique ou remova blocos conforme necessário -->
+
+        <!-- ENTRADAS -->
+        <div class="menu-card" data-cat="entradas" data-id="1" data-name="Bruschetta Italiana" data-price="28.90" data-emoji="🍞">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🍞</span>
+            <div class="menu-card-name">Bruschetta Italiana</div>
+            <div class="menu-card-desc">Pão rústico grelhado com tomate fresco, manjericão e azeite extravirgem.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 28,90</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(1,-1)">−</button>
+                <span class="qty-display" id="qty-1">0</span>
+                <button class="qty-btn" onclick="changeQty(1,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="entradas" data-id="2" data-name="Carpaccio de Filé" data-price="45.00" data-emoji="🥩">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🥩</span>
+            <div class="menu-card-name">Carpaccio de Filé</div>
+            <div class="menu-card-desc">Fatias finíssimas de filé mignon, alcaparras, parmesão e molho especial.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 45,00</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(2,-1)">−</button>
+                <span class="qty-display" id="qty-2">0</span>
+                <button class="qty-btn" onclick="changeQty(2,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRATOS PRINCIPAIS -->
+        <div class="menu-card" data-cat="pratos" data-id="3" data-name="Risoto de Camarão" data-price="89.90" data-emoji="🍤">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🍤</span>
+            <div class="menu-card-name">Risoto de Camarão</div>
+            <div class="menu-card-desc">Arroz arbóreo cremoso com camarões frescos, açafrão e finalizado com manteiga.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 89,90</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(3,-1)">−</button>
+                <span class="qty-display" id="qty-3">0</span>
+                <button class="qty-btn" onclick="changeQty(3,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="pratos" data-id="4" data-name="Filé ao Molho Madeira" data-price="98.00" data-emoji="🥩">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🥩</span>
+            <div class="menu-card-name">Filé ao Molho Madeira</div>
+            <div class="menu-card-desc">Filé mignon grelhado ao ponto, molho madeira artesanal, purê trufado e legumes.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 98,00</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(4,-1)">−</button>
+                <span class="qty-display" id="qty-4">0</span>
+                <button class="qty-btn" onclick="changeQty(4,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="pratos" data-id="5" data-name="Salmão Grelhado" data-price="92.00" data-emoji="🐟">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🐟</span>
+            <div class="menu-card-name">Salmão Grelhado</div>
+            <div class="menu-card-desc">Postas de salmão fresco com crosta de ervas, legumes salteados e arroz negro.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 92,00</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(5,-1)">−</button>
+                <span class="qty-display" id="qty-5">0</span>
+                <button class="qty-btn" onclick="changeQty(5,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOBREMESAS -->
+        <div class="menu-card" data-cat="sobremesas" data-id="6" data-name="Petit Gâteau" data-price="34.90" data-emoji="🍫">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🍫</span>
+            <div class="menu-card-name">Petit Gâteau</div>
+            <div class="menu-card-desc">Bolo quente de chocolate com centro derretido, acompanhado de sorvete de baunilha.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 34,90</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(6,-1)">−</button>
+                <span class="qty-display" id="qty-6">0</span>
+                <button class="qty-btn" onclick="changeQty(6,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEBIDAS -->
+        <div class="menu-card" data-cat="bebidas" data-id="7" data-name="Suco Natural" data-price="16.00" data-emoji="🍊">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">🍊</span>
+            <div class="menu-card-name">Suco Natural</div>
+            <div class="menu-card-desc">Suco feito na hora: laranja, maracujá, acerola ou abacaxi com hortelã.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 16,00</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(7,-1)">−</button>
+                <span class="qty-display" id="qty-7">0</span>
+                <button class="qty-btn" onclick="changeQty(7,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="bebidas" data-id="8" data-name="Água com Gás" data-price="9.00" data-emoji="💧">
+          <div class="menu-card-info">
+            <span class="menu-card-emoji">💧</span>
+            <div class="menu-card-name">Água com Gás</div>
+            <div class="menu-card-desc">Água mineral com ou sem gás, 500ml.</div>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 9,00</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(8,-1)">−</button>
+                <span class="qty-display" id="qty-8">0</span>
+                <button class="qty-btn" onclick="changeQty(8,+1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /cardapio-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMBOS
+  ============================================================ -->
+  <section class="combos" id="combos">
+    <div class="container">
+      <span class="section-label">Promoções</span>
+      <h2 class="section-title">Combos Especiais</h2>
+      <p class="section-sub">Peça pelo WhatsApp e aproveite nossos combos com desconto exclusivo.</p>
+
+      <div class="combos-grid">
+        <!-- 🛠 EDITE: cada combo-card é um combo -->
+        <div class="combo-card">
+          <span class="combo-badge">🔥 Mais pedido</span>
+          <div class="combo-emoji">🍽️</div>
+          <div class="combo-name">Combo Executivo</div>
+          <div class="combo-desc">Entrada + Prato Principal + Sobremesa + Bebida. Perfeito para o almoço do dia a dia.</div>
+          <div class="combo-price">R$ 89,90</div>
+          <button class="btn-primary" onclick="addCombo('Combo Executivo', 89.90, '🍽️')">Adicionar</button>
+        </div>
+
+        <div class="combo-card">
+          <span class="combo-badge">👫 Para dois</span>
+          <div class="combo-emoji">💑</div>
+          <div class="combo-name">Jantar Romântico</div>
+          <div class="combo-desc">2 Pratos Principais + 1 Garrafa de Vinho + 2 Sobremesas. Ideal para ocasiões especiais.</div>
+          <div class="combo-price">R$ 219,00</div>
+          <button class="btn-primary" onclick="addCombo('Jantar Romântico', 219.00, '💑')">Adicionar</button>
+        </div>
+
+        <div class="combo-card">
+          <span class="combo-badge">👨‍👩‍👧‍👦 Família</span>
+          <div class="combo-emoji">🏠</div>
+          <div class="combo-name">Combo Família</div>
+          <div class="combo-desc">4 Pratos Principais + 4 Bebidas + 2 Sobremesas. A solução completa para toda a família.</div>
+          <div class="combo-price">R$ 329,90</div>
+          <button class="btn-primary" onclick="addCombo('Combo Família', 329.90, '🏠')">Adicionar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DEPOIMENTOS
+  ============================================================ -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <span class="section-label">O que dizem</span>
+      <h2 class="section-title">Avaliações</h2>
+      <div class="ornament">✦</div>
+
+      <div class="depo-grid">
+        <!-- 🛠 EDITE: depoimentos dos clientes -->
+        <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
+          <p class="depo-text">"Simplesmente o melhor restaurante da cidade. O risoto de camarão é uma obra de arte. Voltarei com certeza!"</p>
+          <div class="depo-author">
+            <div class="depo-avatar">M</div>
+            <div>
+              <div class="depo-name">Mariana Costa</div>
+              <div class="depo-date">Há 2 dias</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
+          <p class="depo-text">"Atendimento impecável e comida deliciosa. O filé ao molho madeira derreteu na boca. Super recomendo!"</p>
+          <div class="depo-author">
+            <div class="depo-avatar">R</div>
+            <div>
+              <div class="depo-name">Rafael Mendes</div>
+              <div class="depo-date">Há 1 semana</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
+          <p class="depo-text">"Fizemos o jantar romântico e foi perfeito. Ambiente lindo, vinho excelente e sobremesa de cair o queixo."</p>
+          <div class="depo-author">
+            <div class="depo-avatar">A</div>
+            <div>
+              <div class="depo-name">Ana Lima</div>
+              <div class="depo-date">Há 2 semanas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LOCALIZAÇÃO
+  ============================================================ -->
+  <section class="localizacao" id="localizacao">
+    <div class="container">
+      <span class="section-label">Onde estamos</span>
+      <h2 class="section-title">Localização</h2>
+      <div class="ornament">✦</div>
+
+      <div class="localizacao-inner">
+        <div class="localizacao-info">
+          <!-- 🛠 EDITE: informações de contato e localização -->
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Endereço</div>
+              <div class="info-value">Rua Exemplo, 123 — Bairro<br/>São Paulo, SP — CEP 00000-000</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Horário</div>
+              <div class="info-value">Seg–Sex: 11h30 às 15h | 18h às 23h<br/>Sáb–Dom: 11h30 às 23h</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Contato</div>
+              <div class="info-value">(11) 99999-9999<br/>contato@restaurante.com.br</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🚗</div>
+            <div>
+              <div class="info-label">Estacionamento</div>
+              <div class="info-value">Convênio com estacionamento ao lado. Manobrista disponível nos fins de semana.</div>
+            </div>
+          </div>
+          <a href="https://wa.me/5511999999999" target="_blank" class="btn-primary" style="margin-top:.5rem">
+            💬 Falar pelo WhatsApp
+          </a>
+        </div>
+
+        <!-- 🛠 EDITE: substitua por um iframe do Google Maps se quiser -->
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>Insira aqui o mapa do Google Maps</p>
+          <small style="color:var(--muted);font-size:.78rem;text-align:center;max-width:240px">
+            Vá em maps.google.com → Compartilhar → Incorporar mapa → copie o &lt;iframe&gt;
+          </small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <!-- 🛠 EDITE: nome no footer -->
+          <div class="footer-brand">NOME DO<span> RESTAURANTE</span></div>
+          <p class="footer-desc">Gastronomia com qualidade, carinho e ingredientes selecionados. Venha nos visitar ou peça pelo WhatsApp.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#combos">Combos</a></li>
+            <li><a href="#depoimentos">Avaliações</a></li>
+            <li><a href="#localizacao">Localização</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <!-- 🛠 EDITE: links de contato -->
+            <li><a href="https://wa.me/5511999999999" target="_blank">WhatsApp</a></li>
+            <li><a href="https://instagram.com/seurestaurante" target="_blank">Instagram</a></li>
+            <li><a href="mailto:contato@restaurante.com.br">E-mail</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <!-- 🛠 EDITE: ano e nome -->
+        <span>© 2025 Nome do Restaurante. Todos os direitos reservados.</span>
+        <span style="color:var(--primary)">Feito com ♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BOTÃO WA FLUTUANTE
+  ============================================================ -->
+  <!-- 🛠 EDITE: número WhatsApp -->
+  <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20fazer%20um%20pedido!" target="_blank" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" width="28" height="28">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.551 4.107 1.516 5.836L.057 23.204a.75.75 0 00.92.92l5.368-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+    </svg>
+  </a>
+
+  <!-- ============================================================
+       FAB CARRINHO
+  ============================================================ -->
+  <button class="cart-fab" id="cartFab" onclick="openCart()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span id="fabLabel">Ver Carrinho</span>
+  </button>
+
+  <!-- ============================================================
+       CART DRAWER
+  ============================================================ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>🛒 Seu Pedido</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🍽️</div>
+        <p>Nenhum item ainda.<br/>Escolha do cardápio!</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-obs">
+        <textarea id="obsInput" rows="2" placeholder="Alguma observação? (ex: sem cebola, ponto da carne...)"></textarea>
+      </div>
+      <div class="cart-summary" id="cartSummary"></div>
+      <button class="cart-wa-btn" onclick="sendWhatsApp()">
+        <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.551 4.107 1.516 5.836L.057 23.204a.75.75 0 00.92.92l5.368-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+        </svg>
+        Fechar Pedido pelo WhatsApp
+      </button>
+      <button class="cart-clear-btn" onclick="clearCart()">Limpar carrinho</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // 🛠 EDITE: número WhatsApp e nome do restaurante
+    const WHATSAPP_NUMBER = '5511999999999';
+    const STORE_NAME = 'Nome do Restaurante';
+    const DELIVERY_FEE = 0; // 0 = grátis, ou coloque o valor (ex: 8.00)
+
+    /* ── Estado do carrinho ── */
+    let cart = {};
+
+    /* ── Filtro de categorias ── */
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(card => {
+        card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    }
+
+    /* ── Quantidade ── */
+    function changeQty(id, delta) {
+      const card = document.querySelector(`.menu-card[data-id="${id}"]`);
+      const name  = card.dataset.name;
+      const price = parseFloat(card.dataset.price);
+      const emoji = card.dataset.emoji;
+
+      if (!cart[id]) cart[id] = { name, price, emoji, qty: 0 };
+      cart[id].qty = Math.max(0, cart[id].qty + delta);
+      if (cart[id].qty === 0) delete cart[id];
+
+      document.getElementById(`qty-${id}`).textContent = cart[id]?.qty || 0;
+      if (delta > 0) showToast(`✓ ${name} adicionado!`);
+      updateCartUI();
+    }
+
+    /* ── Adicionar combo ── */
+    function addCombo(name, price, emoji) {
+      const id = `combo-${name}`;
+      if (!cart[id]) cart[id] = { name, price, emoji, qty: 0 };
+      cart[id].qty++;
+      showToast(`✓ ${name} adicionado!`);
+      updateCartUI();
+    }
+
+    /* ── Atualiza UI ── */
+    function updateCartUI() {
+      const totalItems = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+      const totalPrice = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+
+      // badge
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = totalItems;
+      badge.classList.toggle('visible', totalItems > 0);
+
+      // FAB
+      const fab = document.getElementById('cartFab');
+      fab.classList.toggle('visible', totalItems > 0);
+      document.getElementById('fabLabel').textContent =
+        `${totalItems} ${totalItems === 1 ? 'item' : 'itens'} · R$ ${totalPrice.toFixed(2).replace('.',',')}`;
+
+      // drawer body
+      const body   = document.getElementById('cartBody');
+      const footer = document.getElementById('cartFooter');
+
+      if (totalItems === 0) {
+        body.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🍽️</div><p>Nenhum item ainda.<br/>Escolha do cardápio!</p></div>`;
+        footer.style.display = 'none';
+        return;
+      }
+
+      footer.style.display = 'flex';
+      body.innerHTML = Object.entries(cart).map(([id, item]) => `
+        <div class="cart-item">
+          <span class="cart-item-emoji">${item.emoji}</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">R$ ${(item.price * item.qty).toFixed(2).replace('.',',')} (${item.qty}×)</div>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="cartChangeQty('${id}',-1)">−</button>
+            <span class="qty-display">${item.qty}</span>
+            <button class="qty-btn" onclick="cartChangeQty('${id}',+1)">+</button>
+          </div>
+        </div>`).join('');
+
+      const grand = totalPrice + DELIVERY_FEE;
+      document.getElementById('cartSummary').innerHTML = `
+        <div class="cart-row"><span>Subtotal</span><span>R$ ${totalPrice.toFixed(2).replace('.',',')}</span></div>
+        <div class="cart-row"><span>Entrega</span><span>${DELIVERY_FEE === 0 ? 'Grátis' : 'R$ ' + DELIVERY_FEE.toFixed(2).replace('.',',')}</span></div>
+        <div class="cart-row total"><span>Total</span><span>R$ ${grand.toFixed(2).replace('.',',')}</span></div>`;
+    }
+
+    function cartChangeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty = Math.max(0, cart[id].qty + delta);
+      if (cart[id].qty === 0) delete cart[id];
+      // sync display on card if exists
+      const card = document.querySelector(`.menu-card[data-id="${id}"]`);
+      if (card) document.getElementById(`qty-${id}`).textContent = cart[id]?.qty || 0;
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = {};
+      document.querySelectorAll('.qty-display').forEach(el => el.textContent = '0');
+      updateCartUI();
+    }
+
+    /* ── Drawer ── */
+    function openCart()  {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => e.key === 'Escape' && closeCart());
+
+    /* ── WhatsApp ── */
+    function sendWhatsApp() {
+      if (!Object.keys(cart).length) return;
+      const obs = document.getElementById('obsInput').value.trim();
+      const total = Object.values(cart).reduce((s,i) => s + i.price * i.qty, 0);
+      const grand = total + DELIVERY_FEE;
+
+      let msg = `🍽️ *Pedido — ${STORE_NAME}*\n\n`;
+      Object.values(cart).forEach(i => {
+        msg += `${i.emoji} *${i.name}* × ${i.qty} — R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}\n`;
+      });
+      msg += `\n💰 *Total: R$ ${grand.toFixed(2).replace('.',',')}*`;
+      if (obs) msg += `\n\n📝 *Obs:* ${obs}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* ── Toast ── */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
